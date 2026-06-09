@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Offline tool that converts HTML into clean GitHub-flavored Markdown. Runs entirely in your browser, no network and no dependencies.">
+  <title>HTML to Markdown</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#htmlInput">Skip to input</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+      <div class="brand-text">
+        <h1 class="brand-title">HTML to Markdown</h1>
+        <p class="brand-tagline">Paste HTML, get clean Markdown. Fully offline.</p>
+      </div>
+    </div>
+
+    <div class="actions" role="toolbar" aria-label="Converter actions">
+      <button type="button" id="convertBtn" class="btn btn-primary">Convert</button>
+      <button type="button" id="copyBtn" class="btn" disabled>Copy Markdown</button>
+      <button type="button" id="downloadBtn" class="btn" disabled>Download .md</button>
+      <button type="button" id="loadBtn" class="btn btn-ghost">Load .html</button>
+      <button type="button" id="clearBtn" class="btn btn-ghost" disabled>Clear</button>
+      <input type="file" id="fileInput" class="visually-hidden" accept=".html,.htm,text/html">
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="pane" aria-labelledby="inLabel">
+      <div class="pane-head">
+        <h2 id="inLabel" class="pane-title">HTML</h2>
+        <span class="count" id="inCount" aria-live="off">Empty</span>
+      </div>
+      <label class="visually-hidden" for="htmlInput">HTML input</label>
+      <textarea
+        id="htmlInput"
+        class="editor"
+        spellcheck="false"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        placeholder="Paste or type HTML here, then it converts as you type."></textarea>
+    </section>
+
+    <div class="flow" aria-hidden="true">
+      <span class="flow-glyph">&#8594;</span>
+    </div>
+
+    <section class="pane" aria-labelledby="outLabel">
+      <div class="pane-head">
+        <h2 id="outLabel" class="pane-title">Markdown</h2>
+        <span class="count" id="outCount" aria-live="off">Empty</span>
+      </div>
+      <label class="visually-hidden" for="mdOutput">Markdown output</label>
+      <textarea
+        id="mdOutput"
+        class="editor"
+        readonly
+        spellcheck="false"
+        placeholder="Markdown appears here."></textarea>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span id="status" class="status" role="status" aria-live="polite">Ready</span>
+    <span class="offline-note">100% offline. No network, no dependencies.</span>
+  </footer>
+
+  <script src="assets/js/tool.js"></script>
+</body>
+</html>
